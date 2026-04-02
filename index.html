@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cake Master - Premium artisan bakery. Handcrafted cakes for every celebration.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Cake Master — Premium Artisan Bakery</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo" onclick="App.navigate('home')">
+        Cake<span>Master</span>
+      </div>
+
+      <div class="nav-search">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" placeholder="Search cakes..." 
+                 oninput="App.handleSearch(this.value)" 
+                 onfocus="if(this.value) document.getElementById('search-dropdown').classList.add('active')">
+          <div id="search-dropdown"></div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link" data-page="home" onclick="App.navigate('home')">Home</a>
+        <a class="nav-link" data-page="products" onclick="App.navigate('products')">Cakes</a>
+        <a class="nav-link" data-page="combos" onclick="App.navigate('combos')">Combos</a>
+        <a class="nav-link" data-page="orders" onclick="App.navigate('orders')">Orders</a>
+        <a class="nav-link" data-page="profile" onclick="App.navigate(App.isLoggedIn() ? 'profile' : 'login')">
+          <span id="nav-auth-text">Account</span>
+        </a>
+        <div class="nav-cart-icon" onclick="App.navigate('cart')" data-cart-icon>
+          🛒
+          <span class="cart-badge">0</span>
+        </div>
+      </div>
+
+      <button class="mobile-menu-btn" onclick="toggleMobileNav()">☰</button>
+    </div>
+  </nav>
+
+  <!-- ═══ MOBILE NAVIGATION ═══ -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay" onclick="toggleMobileNav()"></div>
+  <div class="mobile-nav" id="mobile-nav">
+    <input type="text" class="search-input" placeholder="Search cakes..." 
+           oninput="App.handleSearch(this.value); closeMobileNav();">
+    <a class="nav-link" data-page="home" onclick="App.navigate('home'); closeMobileNav();">🏠 Home</a>
+    <a class="nav-link" data-page="products" onclick="App.navigate('products'); closeMobileNav();">🍰 All Cakes</a>
+    <a class="nav-link" data-page="combos" onclick="App.navigate('combos'); closeMobileNav();">🎁 Combos</a>
+    <a class="nav-link" data-page="wishlist" onclick="App.navigate('wishlist'); closeMobileNav();">❤️ Wishlist</a>
+    <a class="nav-link" data-page="cart" onclick="App.navigate('cart'); closeMobileNav();">🛒 Cart</a>
+    <a class="nav-link" data-page="orders" onclick="App.navigate('orders'); closeMobileNav();">📦 Orders</a>
+    <a class="nav-link" data-page="profile" onclick="App.navigate(App.isLoggedIn() ? 'profile' : 'login'); closeMobileNav();">👤 Account</a>
+  </div>
+
+  <!-- ═══ MAIN APP CONTAINER ═══ -->
+  <main id="app"></main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="nav-logo">Cake<span>Master</span></div>
+          <p>Premium artisan bakery crafting unforgettable cakes for every celebration since 2020.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Shop</h4>
+          <a onclick="App.navigate('products')">All Cakes</a>
+          <a onclick="App.navigate('products', {category:'birthday'})">Birthday Cakes</a>
+          <a onclick="App.navigate('products', {category:'anniversary'})">Anniversary</a>
+          <a onclick="App.navigate('combos')">Combo Deals</a>
+        </div>
+        <div class="footer-links">
+          <h4>Help</h4>
+          <a onclick="App.navigate('orders')">Track Order</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Shipping Info</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Cake Master. All rights reserved. Made with ❤️ and 🎂</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ GLOBAL OVERLAYS ═══ -->
+  <div id="modal-overlay"><div class="modal-content"></div></div>
+  <div id="toast-container"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ═══ SCRIPTS ═══ -->
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Mobile nav toggle
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('active');
+      document.getElementById('mobile-nav-overlay').classList.toggle('active');
+    }
+    function closeMobileNav() {
+      document.getElementById('mobile-nav').classList.remove('active');
+      document.getElementById('mobile-nav-overlay').classList.remove('active');
+    }
+
+    // Update auth text in navbar
+    const origRender = App.render;
+    const _origInit = App.init;
+  </script>
+
+</body>
+</html>
